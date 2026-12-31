@@ -9,52 +9,39 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest/download/Hirtistan-Simulator.apk">
-    <img src="https://img.shields.io/badge/Android_APK_İndir-.apk-22c55e?style=for-the-badge&logo=android&logoColor=white" alt="Android APK İndir" />
-  </a>
-  <a href="../../releases/latest/download/Hirtistan-Simulator-Setup.exe">
-    <img src="https://img.shields.io/badge/Windows_Setup_İndir-.exe-2563eb?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Setup İndir" />
-  </a>
-  <a href="../../releases/latest/download/hirtistan-simulator-kod.zip">
+  <a href="public/hirtistan-simulator-kod.zip">
     <img src="https://img.shields.io/badge/ZIP_İndir-.zip-f59e0b?style=for-the-badge&logo=files&logoColor=black" alt="ZIP İndir" />
   </a>
-  <a href="../../releases/latest/download/hirtistan-simulator.html">
+  <a href="public/hirtistan-simulator.html">
     <img src="https://img.shields.io/badge/Tek_Dosya_Oyun_İndir-.html-0284c7?style=for-the-badge&logo=html5&logoColor=white" alt="HTML Oyun İndir" />
   </a>
 </p>
 
-<p align="center">
-  <a href="../../archive/refs/heads/main.zip"><strong>Hızlı Kaynak Kod ZIP İndir (main.zip)</strong></a> ·
-  <a href="../../releases/latest"><strong>Tüm Sürümler (Releases)</strong></a>
-</p>
+> **Android `.apk` ve Windows `Setup.exe` İndirmek İçin (404 almamak için):**
+> GitHub sayfasının **en üstündeki `Actions` sekmesine** tıkla → sol listeden **`Android APK Oluştur`** veya **`Windows Setup Oluştur`** seç → bitince sağdaki **`Releases`** bölümüne girip **`Hirtistan-Simulator.apk`** ve **`Hirtistan-Simulator-Setup.exe`** dosyalarını indir!
 
 ---
 
 ## İndirme ve Kurulum
 
 ### 1. Android Telefon İçin Hazır `.apk` İndir (Link Gerekmez!)
-1. Yukarıdaki yeşil **Android APK İndir (.apk)** butonuna bas.
-2. İnen **`Hirtistan-Simulator.apk`** dosyasına telefonunda dokunup kur *(gerekirse **"Bilinmeyen uygulamalara izin ver"** seçeneğini aç)*.
-3. Oyun telefonuna kendi simgesiyle **uygulama olarak kurulur** ve **internet olmadan** oynanır.
-
-> **İlk yüklemede APK henüz görünmüyorsa:** GitHub'da üstteki **Actions** sekmesine gir → **Android APK Oluştur** işleminin bitmesini bekle (2-4 dakika). Sonra **Releases** sayfasında `Hirtistan-Simulator.apk` hazır olur.
+1. GitHub deponun en üstündeki **`Actions`** sekmesine gir.
+2. **`Android APK Oluştur`** işlemini aç (çalışmıyorsa sağdaki **`Run workflow`** tuşuna bas) ve yeşil tik (✓) gelmesini bekle *(2-4 dakika)*.
+3. Sayfanın altındaki **Artifacts** kısmından veya sağdaki **`Releases`** sayfasından **`Hirtistan-Simulator.apk`** dosyasını indir.
+4. Dosyayı telefonuna atıp dokunarak kur *(gerekirse **"Bilinmeyen uygulamalara izin ver"** seçeneğini aç)*.
 
 ### 2. Hazır Windows Setup (.exe) İndir (Bilgisayar)
-1. Yukarıdaki mavi **Windows Setup İndir (.exe)** butonuna bas (ilk yüklemeden sonra GitHub otomatik olarak kurulum dosyasını **Releases** sekmesinde oluşturur).
-2. İnen `Hirtistan-Simulator-Setup.exe` dosyasına çift tıklayıp kur.
-3. Oyun masaüstüne ve Başlat menüsüne kendi simgesiyle eklenir; internet olmadan oynanır.
+1. GitHub deponun en üstündeki **`Actions`** sekmesine gir.
+2. **`Windows Setup Oluştur`** işlemini aç ve yeşil tik (✓) gelmesini bekle *(2-4 dakika)*.
+3. **`Releases`** sayfasından veya **Artifacts** kısmından **`Hirtistan-Simulator-Setup.exe`** dosyasını indirip kur.
 
-> **İlk kurulumda dosya henüz görünmüyorsa:** GitHub'da üstteki **Actions** sekmesine gir → **Windows Setup Oluştur** → **Run workflow** tuşuna bas. 2-3 dakika sonra **Releases** sayfasında `Hirtistan-Simulator-Setup.exe` hazır olur.
+### 3. İnternetsiz Tek Dosya HTML (.html) İndir
+- Yukarıdaki mavi **Tek Dosya Oyun İndir (.html)** butonuna bas, açılan sayfada sağ üstteki **Download raw file (↓)** simgesine tıkla.
+- İndirilen dosyaya bilgisayar veya telefonda dokunarak internet olmadan açabilirsin.
 
-### 2. İnternetsiz Tek Dosya HTML (.html) İndir
-- Yukarıdaki mavi **Tek Dosya Oyun İndir (.html)** butonuna basıp dosyayı indirerek bilgisayar veya telefonda internet olmadan tarayıcıda açabilirsin.
-- Alternatif olarak repo içindeki [`public/hirtistan-simulator.html`](public/hirtistan-simulator.html) dosyasını açıp sağ üstteki **Download raw file** simgesine basabilirsin.
-
-### 3. Kendi Bilgisayarında Setup Oluşturmak
-1. Repo sayfasında yeşil **`Code` → `Download ZIP`** ile indir ve klasöre çıkar.
-2. Bilgisayarında [Node.js (LTS)](https://nodejs.org) kurulu olsun.
-3. **`desktop-setup\SETUP-OLUSTUR.bat`** dosyasına çift tıkla.
-4. İşlem bitince açılan **`desktop-setup\release`** klasöründe `Hirtistan-Simulator-Setup.exe` hazır olur.
+### 4. ZIP Dosyasını İndir (Tüm Kod + Masaüstü Setup Aracı)
+- Yukarıdaki sarı **ZIP İndir (.zip)** butonuna basıp sağ üstteki **Download raw file (↓)** simgesine tıkla *(ya da sayfanın üstündeki yeşil **`Code` → `Download ZIP`** tuşunu kullan)*.
+- Kendi bilgisayarında Setup üretmek için ZIP'i **Tümünü Ayıkla** ile klasöre çıkar, [Node.js (LTS)](https://nodejs.org) kur ve **`desktop-setup\SETUP-OLUSTUR.bat`** dosyasına çift tıkla.
 
 ---
 
