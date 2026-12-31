@@ -39,15 +39,29 @@ jobs:
           npm install
           npm run build-win
 
-      - name: Setup dosyasını Artifact olarak yükle
+      - name: Güncel ZIP paketini oluştur
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:TEMP "hirtistan-zip-stage"
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          $exclude = @('node_modules', 'dist', '.git', '.aistudio', 'release')
+          Get-ChildItem -Force | Where-Object { $exclude -notcontains $_.Name } | Copy-Item -Destination $stage -Recurse -Force
+          if (Test-Path "$stage\public\hirtistan-simulator-kod.zip") { Remove-Item "$stage\public\hirtistan-simulator-kod.zip" -Force }
+          if (Test-Path "$stage\desktop-setup\game.html") { Remove-Item "$stage\desktop-setup\game.html" -Force }
+          Compress-Archive -Path "$stage\*" -DestinationPath "public\hirtistan-simulator-kod.zip" -Force
+          Remove-Item $stage -Recurse -Force
+
+      - name: Dosyaları Artifact olarak yükle
         uses: actions/upload-artifact@v4
         with:
-          name: Hirtistan-Simulator-Setup
+          name: Hirtistan-Simulator-Paket
           path: |
             desktop-setup/release/Hirtistan-Simulator-Setup.exe
+            public/hirtistan-simulator-kod.zip
             public/hirtistan-simulator.html
 
-      - name: GitHub Releases sayfasında indirme butonunu güncelle
+      - name: GitHub Releases sayfasında indirme butonlarını güncelle
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
@@ -55,9 +69,11 @@ jobs:
           body: |
             **Hırtistan Simülatör** güncel indirme dosyaları:
             - **Hirtistan-Simulator-Setup.exe** — Windows kurulum dosyası (masaüstü simgesiyle kurulur)
+            - **hirtistan-simulator-kod.zip** — Tüm kaynak dosyalar, HTML sürümü ve Setup oluşturma araçları
             - **hirtistan-simulator.html** — Tek dosya çevrimdışı sürüm (internet olmadan tarayıcıda açılır)
           files: |
             desktop-setup/release/Hirtistan-Simulator-Setup.exe
+            public/hirtistan-simulator-kod.zip
             public/hirtistan-simulator.html
           draft: false
           prerelease: false

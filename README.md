@@ -12,12 +12,17 @@
   <a href="../../releases/latest/download/Hirtistan-Simulator-Setup.exe">
     <img src="https://img.shields.io/badge/Windows_Setup_İndir-.exe-16a34a?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Setup İndir" />
   </a>
+  <a href="../../releases/latest/download/hirtistan-simulator-kod.zip">
+    <img src="https://img.shields.io/badge/ZIP_İndir-.zip-f59e0b?style=for-the-badge&logo=files&logoColor=black" alt="ZIP İndir" />
+  </a>
   <a href="../../releases/latest/download/hirtistan-simulator.html">
     <img src="https://img.shields.io/badge/Tek_Dosya_Oyun_İndir-.html-0284c7?style=for-the-badge&logo=html5&logoColor=white" alt="HTML Oyun İndir" />
   </a>
-  <a href="../../releases/latest">
-    <img src="https://img.shields.io/badge/Tüm_Sürümler-Releases-f59e0b?style=for-the-badge&logo=github&logoColor=black" alt="Releases" />
-  </a>
+</p>
+
+<p align="center">
+  <a href="../../archive/refs/heads/main.zip"><strong>Hızlı Kaynak Kod ZIP İndir (main.zip)</strong></a> ·
+  <a href="../../releases/latest"><strong>Tüm Sürümler (Releases)</strong></a>
 </p>
 
 ---
