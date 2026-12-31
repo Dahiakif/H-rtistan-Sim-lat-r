@@ -1,0 +1,107 @@
+name: Android APK Oluştur
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: github-release-latest
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Projeyi al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Web oyununu derle
+        run: |
+          npm install
+          npm run build
+
+      - name: Çevrimdışı tek dosya HTML hazırla
+        run: |
+          node desktop-setup/bundle-html.mjs
+          mkdir -p android-apk/www
+          cp public/hirtistan-simulator.html android-apk/www/index.html
+
+      - name: Capacitor Android projesini oluştur
+        working-directory: android-apk
+        run: |
+          npm install
+          rm -rf android
+          npx cap add android
+          npx cap sync android
+
+      - name: Uygulama simgesini ve arka plan rengini ayarla
+        run: |
+          cp -r android-apk/icons/mipmap-* android-apk/android/app/src/main/res/
+          python3 - <<'PY'
+          import os, re
+
+          # Set adaptive icon background to dark #0e1116 matching game theme
+          bg_path = "android-apk/android/app/src/main/res/values/ic_launcher_background.xml"
+          with open(bg_path, "w", encoding="utf-8") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0e1116</color>\n</resources>\n')
+
+          # Enable hardware acceleration & dark theme background on AndroidManifest
+          manifest = "android-apk/android/app/src/main/AndroidManifest.xml"
+          xml = open(manifest, "r", encoding="utf-8").read()
+          if "android:hardwareAccelerated" not in xml:
+              xml = xml.replace("<application", '<application\n        android:hardwareAccelerated="true"', 1)
+          open(manifest, "w", encoding="utf-8").write(xml)
+          print("Applied icons & hardware acceleration.")
+          PY
+
+      - name: Android APK derle
+        working-directory: android-apk/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: APK dosyasını yeniden adlandır
+        run: |
+          cp android-apk/android/app/build/outputs/apk/debug/app-debug.apk Hirtistan-Simulator.apk
+          ls -lh Hirtistan-Simulator.apk
+
+      - name: APK dosyasını Artifact olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hirtistan-Simulator-APK
+          path: Hirtistan-Simulator.apk
+
+      - name: GitHub Releases sayfasına APK ekle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Hırtistan Simülatör (Son Sürüm)
+          body: |
+            **Hırtistan Simülatör** güncel indirme dosyaları:
+            - **Hirtistan-Simulator.apk** — Android telefonlar için çevrimdışı kurulum dosyası (link gerekmez!)
+            - **Hirtistan-Simulator-Setup.exe** — Windows kurulum dosyası (masaüstü simgesiyle kurulur)
+            - **hirtistan-simulator-kod.zip** — Tüm kaynak dosyalar, HTML sürümü ve Setup/APK oluşturma araçları
+            - **hirtistan-simulator.html** — Tek dosya çevrimdışı sürüm (internet olmadan tarayıcıda açılır)
+          files: |
+            Hirtistan-Simulator.apk
+          draft: false
+          prerelease: false
+          make_latest: true

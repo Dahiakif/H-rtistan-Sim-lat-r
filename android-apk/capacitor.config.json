@@ -1,0 +1,13 @@
+{
+  "appId": "com.hirtistan.simulator",
+  "appName": "Hırtistan Simülatör",
+  "webDir": "www",
+  "backgroundColor": "#0e1116",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0e1116"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,24 @@
+HIRTISTAN SIMULATOR - ANDROID APK REHBERI
+==========================================
+
+Bu klasorle oyunu hicbir site linki kullanmadan direkt telefona
+kurulabilen bir Android .apk dosyasina donusturebilirsin.
+
+EN KOLAY YOL (GitHub Otomatik APK Olusturma - Onerilen):
+1. AI Studio'daki "GitHub" dugmesiyle projeyi GitHub hesabina aktar.
+2. GitHub'da ustteki "Actions" sekmesine gir.
+3. "Android APK Olustur" isleminin bitmesini bekle (2-4 dakika).
+4. "Releases" sayfasina gir ve "Hirtistan-Simulator.apk" dosyasini indir.
+5. Telefona aktarip uzerine dokunarak kur (Gerekirse "Bilinmeyen kaynaklardan
+   yuklemeye izin ver" secenegini ac).
+
+BILGISAYARDAN KENDIN APK OLUSTURMAK (Android Studio ile):
+1. Node.js ve Android Studio kurulu olmali.
+2. Bu "android-apk" klasorunde komut satirini (cmd) ac ve sirayla calistir:
+   npm install
+   mkdir www
+   copy ..\public\hirtistan-simulator.html www\index.html
+   npx cap add android
+   npx cap sync android
+   npx cap open android
+3. Android Studio acilinca ust menuden: Build -> Build Bundle(s) / APK(s) -> Build APK(s).
