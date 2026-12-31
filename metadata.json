@@ -1,0 +1,6 @@
+{
+  "name": "Hırtistan Simülatör",
+  "description": "3 boyutlu, GTA tarzı hikâyeli mahalle simülasyonu. Çalık ile Hırtistan'da iş yap, bisikletle havalı hareketler sergile, çeteleri bitir, Hacite'nin kalbini kazan, gece Sapkın Mahmut ile soygun yap ve evini döşe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

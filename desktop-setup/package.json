@@ -1,0 +1,49 @@
+{
+  "name": "hirtistan-simulator-desktop",
+  "version": "1.0.0",
+  "description": "Hırtistan Simülatör Windows Masaüstü Uygulaması",
+  "main": "main.cjs",
+  "author": "Hırtistan Simülatör",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hirtistan.simulator",
+    "productName": "Hırtistan Simülatör",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "game.html",
+      "icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Hirtistan-Simulator-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hırtistan Simülatör",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  }
+}

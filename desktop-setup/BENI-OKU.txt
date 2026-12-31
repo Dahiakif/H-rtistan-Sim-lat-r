@@ -1,0 +1,14 @@
+HIRTİSTAN SİMÜLATÖR - WINDOWS SETUP.EXE OLUŞTURMA REHBERİ
+=========================================================
+
+Bu klasörle oyunu hiçbir siteye yüklemeden kendi bilgisayarında
+gerçek bir Windows kurulum dosyasına (Setup.exe) dönüştürebilirsin.
+
+ADIMLAR:
+1. İndirdiğin ZIP dosyasını tamamen bir klasöre çıkar.
+2. Bilgisayarında Node.js yoksa https://nodejs.org adresinden LTS sürümünü kur.
+3. Bu "desktop-setup" klasörünün içindeki SETUP-OLUSTUR.bat dosyasına çift tıkla.
+4. İşlem bitince açılan "release" klasöründe "Hirtistan-Simulator-Setup.exe" hazır olur!
+
+Not: İstersen sadece ana klasördeki "public\hirtistan-simulator.html" dosyasını
+başka bilgisayara veya telefona gönderip internet olmadan da direkt açabilirsin.
