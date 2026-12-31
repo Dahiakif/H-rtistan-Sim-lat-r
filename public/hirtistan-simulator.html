@@ -11558,6 +11558,26 @@ var House = createLucideIcon("house", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var LogOut = createLucideIcon("log-out", [
+	["path", {
+		d: "m16 17 5-5-5-5",
+		key: "1bji2h"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+		key: "1uf3rs"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var MapPin = createLucideIcon("map-pin", [["path", {
 	d: "M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",
 	key: "1r0f0z"
@@ -13018,7 +13038,7 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 })))();
-function HUD({ snap, onOpenSettings, onOpenNotebook, onOpenMap, onClearWaypoint, onOpenEmotes, onOpenMarket, onOpenRealEstate, onToggleCamera, onToggleMobileControls, onJump, onInteract, onAttack, onHoldAttack, onBikeTrick, onEquipWeapon, onJoystick, onToggleHouseEditor, onExitHouse, onSleepHouse, onExitShop, onOpenCurrentShop }) {
+function HUD({ snap, onOpenSettings, onOpenNotebook, onOpenMap, onClearWaypoint, onOpenEmotes, onOpenMarket, onOpenRealEstate, onToggleCamera, onToggleMobileControls, onJump, onInteract, onAttack, onHoldAttack, onBikeTrick, onEquipWeapon, onJoystick, onToggleHouseEditor, onExitHouse, onSleepHouse, onExitShop, onOpenCurrentShop, onReturnToTitle }) {
 	const joyBaseRef = import_react.useRef(null);
 	const joyKnobRef = import_react.useRef(null);
 	const joyPointerIdRef = import_react.useRef(null);
@@ -13343,6 +13363,15 @@ function HUD({ snap, onOpenSettings, onOpenNotebook, onOpenMap, onClearWaypoint,
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx(House, { className: "w-3.5 h-3.5 text-emerald-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 							className: "hidden sm:inline",
 							children: "Emlak"
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+						onClick: onReturnToTitle,
+						className: "flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg bg-[#1d1215]/90 hover:bg-[#2d181e] border border-rose-400/45 text-xs font-semibold text-rose-100 cursor-pointer whitespace-nowrap min-h-[36px]",
+						title: "Ana Menüye Dön",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-3.5 h-3.5 text-rose-400" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "hidden sm:inline",
+							children: "Ana Menü"
 						})]
 					}),
 					!snap.insideHouseId && !snap.insideShopId && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -14034,7 +14063,7 @@ function NotebookModal({ snap, onClose }) {
 		})
 	});
 }
-function SettingsModal({ snap, onUpdate, onSkipToNight, onAdvanceTime, onReset, onClose }) {
+function SettingsModal({ snap, onUpdate, onReturnToTitle, onReset, onClose }) {
 	const s = snap.settings;
 	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/65 pointer-events-auto",
@@ -14110,28 +14139,14 @@ function SettingsModal({ snap, onUpdate, onSkipToNight, onAdvanceTime, onReset, 
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "p-3 rounded-lg bg-[#161e2e] border border-white/10 space-y-2",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex justify-between text-stone-300",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Oyun Saati" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-								className: "font-mono text-amber-300",
-								children: formatGameTime(snap.gameMinutes)
-							})]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex gap-2",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								onClick: onSkipToNight,
-								className: "flex-1 py-2 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-semibold cursor-pointer",
-								children: "Soygun Saatine Git (23:05)"
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-								onClick: () => onAdvanceTime(4),
-								className: "px-3 py-2 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold cursor-pointer",
-								children: "+4 Saat"
-							})]
+						className: "flex items-center justify-between p-2.5 rounded-lg bg-[#161e2e] border border-white/10 text-stone-300",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "Oyun Saati" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+							className: "font-mono text-amber-300",
+							children: formatGameTime(snap.gameMinutes)
 						})]
 					}),
 					/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-						className: "flex items-center justify-between pt-2 border-t border-white/10",
+						className: "flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10",
 						children: [/* @__PURE__ */ import_jsx_runtime.jsx("button", {
 							onClick: () => {
 								onReset();
@@ -14139,10 +14154,20 @@ function SettingsModal({ snap, onUpdate, onSkipToNight, onAdvanceTime, onReset, 
 							},
 							className: "text-red-400 hover:text-red-300 font-medium cursor-pointer",
 							children: "Oyunu Sıfırla"
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
-							onClick: onClose,
-							className: "px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold cursor-pointer",
-							children: "Tamam"
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+							className: "flex items-center gap-2",
+							children: [snap.screen === "playing" && onReturnToTitle && /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								onClick: () => {
+									onClose();
+									onReturnToTitle();
+								},
+								className: "flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-stone-100 font-semibold cursor-pointer border border-white/15",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(LogOut, { className: "w-3.5 h-3.5 text-amber-400" }), "Ana Menü"]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+								onClick: onClose,
+								className: "px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold cursor-pointer",
+								children: "Tamam"
+							})]
 						})]
 					})
 				]
@@ -58306,6 +58331,23 @@ var HirtistanEngine = class {
 		this.showToast("Keko olmadığını kimseye belli etme! İş yap, bisikletle hareket çek.", "gold", 5.5);
 		this.emitHud();
 	}
+	returnToTitle() {
+		this.screen = "title";
+		this.holdingAttack = false;
+		this.joyX = 0;
+		this.joyY = 0;
+		this.keys.clear();
+		this.dialogue = null;
+		this.activeShop = null;
+		this.robbery = null;
+		this.editingHouse = false;
+		this.emote = null;
+		this.sound.stopDanceBeat();
+		if (document.pointerLockElement) document.exitPointerLock();
+		this.sound.playClick();
+		this.persist();
+		this.emitHud();
+	}
 	setJoystick(x, y) {
 		this.joyX = MathUtils.clamp(x, -1, 1);
 		this.joyY = MathUtils.clamp(y, -1, 1);
@@ -60853,6 +60895,15 @@ function App() {
 				onExitShop: () => engineRef.current?.exitShop(),
 				onOpenCurrentShop: () => {
 					if (snap.insideShopId) engineRef.current?.openShop(snap.insideShopId);
+				},
+				onReturnToTitle: () => {
+					setShowSettings(false);
+					setShowNotebook(false);
+					setShowEmotes(false);
+					setShowMap(false);
+					setShowRealEstate(false);
+					setTitleShop(null);
+					engineRef.current?.returnToTitle();
 				}
 			}),
 			snap && /* @__PURE__ */ import_jsx_runtime.jsx(HouseEditorDock, {
@@ -60916,8 +60967,15 @@ function App() {
 			snap && showSettings && /* @__PURE__ */ import_jsx_runtime.jsx(SettingsModal, {
 				snap,
 				onUpdate: (patch) => engineRef.current?.updateSettings(patch),
-				onSkipToNight: () => engineRef.current?.skipToNight(),
-				onAdvanceTime: (h) => engineRef.current?.advanceTimeHours(h),
+				onReturnToTitle: () => {
+					setShowSettings(false);
+					setShowNotebook(false);
+					setShowEmotes(false);
+					setShowMap(false);
+					setShowRealEstate(false);
+					setTitleShop(null);
+					engineRef.current?.returnToTitle();
+				},
 				onReset: () => engineRef.current?.resetGame(),
 				onClose: () => setShowSettings(false)
 			}),
@@ -62026,10 +62084,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     min-width: 96px;
   }
 
-  .min-w-\[140px\] {
-    min-width: 140px;
-  }
-
   .flex-1 {
     flex: 1;
   }
@@ -62639,6 +62693,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     }
   }
 
+  .border-rose-400\/45 {
+    border-color: #ff667f73;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-rose-400\/45 {
+      border-color: color-mix(in oklab, var(--color-rose-400) 45%, transparent);
+    }
+  }
+
   .border-rose-400\/50 {
     border-color: #ff667f80;
   }
@@ -62819,10 +62883,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: #0b1019;
   }
 
-  .bg-\[\#0c1522\]\/96 {
-    background-color: oklab(19.4091% -.00641952 -.0290392 / .96);
-  }
-
   .bg-\[\#0c2238\]\/92 {
     background-color: oklab(24.6717% -.0167985 -.0477112 / .92);
   }
@@ -62893,6 +62953,10 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
 
   .bg-\[\#1d2d1f\]\/92 {
     background-color: oklab(27.8092% -.0282383 .0177617 / .92);
+  }
+
+  .bg-\[\#1d1215\]\/90 {
+    background-color: oklab(19.8005% .0190503 .000342384 / .9);
   }
 
   .bg-\[\#1e1b4b\]\/90 {
@@ -63010,16 +63074,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
   @supports (color: color-mix(in lab, red, red)) {
     .bg-amber-500\/15 {
       background-color: color-mix(in oklab, var(--color-amber-500) 15%, transparent);
-    }
-  }
-
-  .bg-amber-500\/20 {
-    background-color: #f99c0033;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-amber-500\/20 {
-      background-color: color-mix(in oklab, var(--color-amber-500) 20%, transparent);
     }
   }
 
@@ -63301,16 +63355,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-color: var(--color-sky-950);
   }
 
-  .bg-sky-950\/85 {
-    background-color: #052f4ad9;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-sky-950\/85 {
-      background-color: color-mix(in oklab, var(--color-sky-950) 85%, transparent);
-    }
-  }
-
   .bg-stone-800 {
     background-color: var(--color-stone-800);
   }
@@ -63379,11 +63423,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     background-image: linear-gradient(var(--tw-gradient-stops));
   }
 
-  .from-\[\#0c1522\] {
-    --tw-gradient-from: #0c1522;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
   .from-\[\#070a11\]\/82 {
     --tw-gradient-from: oklab(14.4904% -.00148346 -.016229 / .82);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -63397,12 +63436,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
   .from-amber-400 {
     --tw-gradient-from: var(--color-amber-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .via-\[\#0c1522\]\/45 {
-    --tw-gradient-via: oklab(19.4091% -.00641952 -.0290392 / .45);
-    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
-    --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
 
   .via-\[\#070a11\]\/55 {
@@ -64077,22 +64110,16 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
       background-color: #1d273a;
     }
 
+    .hover\:bg-\[\#2d181e\]:hover {
+      background-color: #2d181e;
+    }
+
     .hover\:bg-\[\#192233\]:hover {
       background-color: #192233;
     }
 
     .hover\:bg-amber-400:hover {
       background-color: var(--color-amber-400);
-    }
-
-    .hover\:bg-amber-500\/35:hover {
-      background-color: #f99c0059;
-    }
-
-    @supports (color: color-mix(in lab, red, red)) {
-      .hover\:bg-amber-500\/35:hover {
-        background-color: color-mix(in oklab, var(--color-amber-500) 35%, transparent);
-      }
     }
 
     .hover\:bg-emerald-400:hover {
@@ -64184,16 +64211,6 @@ import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-sky-500\/35:hover {
         background-color: color-mix(in oklab, var(--color-sky-500) 35%, transparent);
-      }
-    }
-
-    .hover\:bg-sky-900\/90:hover {
-      background-color: #024a70e6;
-    }
-
-    @supports (color: color-mix(in lab, red, red)) {
-      .hover\:bg-sky-900\/90:hover {
-        background-color: color-mix(in oklab, var(--color-sky-900) 90%, transparent);
       }
     }
 

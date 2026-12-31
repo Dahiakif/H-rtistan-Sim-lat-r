@@ -1,0 +1,64 @@
+name: Windows Setup Oluştur
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Projeyi al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Web oyununu derle
+        run: |
+          npm install
+          npm run build
+
+      - name: Çevrimdışı tek dosya HTML oluştur
+        run: node desktop-setup/bundle-html.mjs
+
+      - name: Windows Setup.exe oluştur
+        working-directory: desktop-setup
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install
+          npm run build-win
+
+      - name: Setup dosyasını Artifact olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hirtistan-Simulator-Setup
+          path: |
+            desktop-setup/release/Hirtistan-Simulator-Setup.exe
+            public/hirtistan-simulator.html
+
+      - name: GitHub Releases sayfasında indirme butonunu güncelle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Hırtistan Simülatör (Son Sürüm)
+          body: |
+            **Hırtistan Simülatör** güncel indirme dosyaları:
+            - **Hirtistan-Simulator-Setup.exe** — Windows kurulum dosyası (masaüstü simgesiyle kurulur)
+            - **hirtistan-simulator.html** — Tek dosya çevrimdışı sürüm (internet olmadan tarayıcıda açılır)
+          files: |
+            desktop-setup/release/Hirtistan-Simulator-Setup.exe
+            public/hirtistan-simulator.html
+          draft: false
+          prerelease: false
+          make_latest: true

@@ -1655,6 +1655,26 @@ export class HirtistanEngine {
     this.emitHud();
   }
 
+  public returnToTitle() {
+    this.screen = 'title';
+    this.holdingAttack = false;
+    this.joyX = 0;
+    this.joyY = 0;
+    this.keys.clear();
+    this.dialogue = null;
+    this.activeShop = null;
+    this.robbery = null;
+    this.editingHouse = false;
+    this.emote = null;
+    this.sound.stopDanceBeat();
+    if (document.pointerLockElement) {
+      document.exitPointerLock();
+    }
+    this.sound.playClick();
+    this.persist();
+    this.emitHud();
+  }
+
   public setJoystick(x: number, y: number) {
     this.joyX = THREE.MathUtils.clamp(x, -1, 1);
     this.joyY = THREE.MathUtils.clamp(y, -1, 1);

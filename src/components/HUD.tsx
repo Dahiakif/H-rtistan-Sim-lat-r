@@ -8,6 +8,7 @@ import {
   Gamepad2,
   Heart,
   Home,
+  LogOut,
   Map as MapIcon,
   Navigation,
   Settings,
@@ -49,6 +50,7 @@ interface HUDProps {
   onSleepHouse: () => void;
   onExitShop: () => void;
   onOpenCurrentShop: () => void;
+  onReturnToTitle: () => void;
 }
 
 export function HUD({
@@ -74,6 +76,7 @@ export function HUD({
   onSleepHouse,
   onExitShop,
   onOpenCurrentShop,
+  onReturnToTitle,
 }: HUDProps) {
   const joyBaseRef = useRef<HTMLDivElement | null>(null);
   const joyKnobRef = useRef<HTMLDivElement | null>(null);
@@ -351,6 +354,15 @@ export function HUD({
         >
           <Home className="w-3.5 h-3.5 text-emerald-400" />
           <span className="hidden sm:inline">Emlak</span>
+        </button>
+
+        <button
+          onClick={onReturnToTitle}
+          className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg bg-[#1d1215]/90 hover:bg-[#2d181e] border border-rose-400/45 text-xs font-semibold text-rose-100 cursor-pointer whitespace-nowrap min-h-[36px]"
+          title="Ana Menüye Dön"
+        >
+          <LogOut className="w-3.5 h-3.5 text-rose-400" />
+          <span className="hidden sm:inline">Ana Menü</span>
         </button>
 
         {/* TOP RIGHT MINIMAP (moved away from bottom-left joystick for crystal-clear controls!) */}

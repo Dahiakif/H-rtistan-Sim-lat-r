@@ -157,6 +157,15 @@ export default function App() {
           onOpenCurrentShop={() => {
             if (snap.insideShopId) engineRef.current?.openShop(snap.insideShopId);
           }}
+          onReturnToTitle={() => {
+            setShowSettings(false);
+            setShowNotebook(false);
+            setShowEmotes(false);
+            setShowMap(false);
+            setShowRealEstate(false);
+            setTitleShop(null);
+            engineRef.current?.returnToTitle();
+          }}
         />
       )}
 
@@ -236,8 +245,15 @@ export default function App() {
         <SettingsModal
           snap={snap}
           onUpdate={(patch) => engineRef.current?.updateSettings(patch)}
-          onSkipToNight={() => engineRef.current?.skipToNight()}
-          onAdvanceTime={(h) => engineRef.current?.advanceTimeHours(h)}
+          onReturnToTitle={() => {
+            setShowSettings(false);
+            setShowNotebook(false);
+            setShowEmotes(false);
+            setShowMap(false);
+            setShowRealEstate(false);
+            setTitleShop(null);
+            engineRef.current?.returnToTitle();
+          }}
           onReset={() => engineRef.current?.resetGame()}
           onClose={() => setShowSettings(false)}
         />
