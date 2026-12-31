@@ -66,6 +66,7 @@ jobs:
             public/hirtistan-simulator.html
 
       - name: GitHub Releases sayfasında indirme butonlarını güncelle
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest

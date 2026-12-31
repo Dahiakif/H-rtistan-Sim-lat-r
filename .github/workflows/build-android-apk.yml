@@ -90,6 +90,7 @@ jobs:
           path: Hirtistan-Simulator.apk
 
       - name: GitHub Releases sayfasına APK ekle
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
